@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn music notes through a dodgeball game. 3 minutes a day, no boring drills.">
+    <title>Note Dodge - Learn Music Notes Through Play</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23004E89%22/><text x=%2250%22 y=%2260%22 font-size=%2250%22 fill=%22%23FEFAE0%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-weight=%22bold%22>N</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Design System Variables */
+        :root {
+            --blue: #004E89;
+            --off-white: #FEFAE0;
+            --coral: #FA7268;
+            --coral-dark: #E63946;
+            --teal: #2EC4B6;
+            --yellow: #F7B801;
+            --black: #000000;
+            --white: #FFFFFF;
+        }
+        
+        /* Base Styles */
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--black);
+            overflow-x: hidden;
+            background-color: var(--blue);
+            /* Small dotted grid background */
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding-top: 0;
+        }
+        
+        /* Typography */
+        h1, h2, h3, .logo {
+            font-family: 'Press Start 2P', cursive;
+            line-height: 1.3;
+        }
+        
+        /* Neo-Brutalist Utilities */
+        .neo-box {
+            border: 5px solid var(--black);
+            box-shadow: 10px 10px 0 var(--black);
+            border-radius: 0;
+        }
+        
+        .neo-button {
+            border: 5px solid var(--black);
+            box-shadow: 8px 8px 0 var(--black);
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+        
+        .neo-button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 6px 6px 0 var(--black);
+        }
+        
+        .neo-button:active {
+            transform: translate(8px, 8px);
+            box-shadow: 0 0 0 var(--black);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+        
+        @keyframes float-slow {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes float-medium {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+            }
+            60% {
+                transform: translateY(120px) rotate(360deg);
+            }
+            100% {
+                transform: translateY(120px) rotate(360deg);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Header removed - logo moved to hero */
+
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            background-color: transparent;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .note-circle {
+            position: absolute;
+            border: 6px solid var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Press Start 2P', cursive;
+            color: var(--black);
+            font-size: 20px;
+        }
+        
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            background-color: var(--coral);
+            top: 5%;
+            left: 2%;
+            box-shadow: 10px 10px 0 var(--black);
+            animation: float 4s ease-in-out infinite;
+            font-size: 24px;
+        }
+        
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            background-color: var(--teal);
+            bottom: 12%;
+            right: 2%;
+            box-shadow: 8px 8px 0 var(--black);
+            animation: float-slow 6s ease-in-out infinite;
+            font-size: 20px;
+        }
+        
+        .circle-3 {
+            width: 120px;
+            height: 120px;
+            background-color: var(--yellow);
+            bottom: 5%;
+            left: 2%;
+            box-shadow: 8px 8px 0 var(--black);
+            animation: float-medium 5s ease-in-out infinite;
+            font-size: 18px;
+        }
+        
+        .player-box {
+            position: absolute;
+            border: 6px solid var(--black);
+            box-shadow: 8px 8px 0 var(--black);
+        }
+        
+        .box-1 {
+            width: 120px;
+            height: 140px;
+            background-color: var(--off-white);
+            top: 5%;
+            right: 2%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .box-2 {
+            width: 110px;
+            height: 130px;
+            background-color: var(--coral);
+            bottom: 5%;
+            left: 65%;
+            transform: translateX(-50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        
+        .logo-badge {
+            display: inline-block;
+            background: var(--yellow);
+            border: 5px solid var(--black);
+            box-shadow: 10px 10px 0 var(--black);
+            padding: 1.2rem 2.5rem;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            color: var(--black);
+            margin-bottom: 2rem;
+        }
+        
+        
+        #hero h1 {
+            font-size: 56px;
+            color: var(--off-white);
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 0px var(--black);
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+        
+        .subheadline {
+            font-size: 24px;
+            color: var(--teal);
+            margin-bottom: 30px;
+        }
+        
+        .taglines-container {
+            position: relative;
+            min-height: 90px;
+            margin-bottom: 40px;
+            perspective: 1000px;
+        }
+        
+        .tagline {
+            position: absolute;
+            width: 100%;
+            left: 0;
+            top: 0;
+            font-size: 19px;
+            color: var(--black);
+            background-color: var(--off-white);
+            border: 5px solid var(--black);
+            box-shadow: 8px 8px 0 var(--coral);
+            padding: 20px 30px;
+            opacity: 0;
+            transform: rotateX(-90deg);
+            transform-origin: top;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .tagline.active {
+            position: relative;
+            opacity: 1;
+            transform: rotateX(0deg);
+        }
+        
+        .cta-button {
+            font-size: 22px;
+            text-transform: uppercase;
+            background-color: var(--coral);
+            color: var(--off-white);
+            border: 5px solid var(--black);
+            box-shadow: 10px 10px 0 var(--black);
+            padding: 20px 50px;
+            cursor: pointer;
+            transition: all 0.15s cubic-bezier(0, 0, 0.2, 1);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--coral-dark);
+            transform: translate(-4px, -4px);
+            box-shadow: 14px 14px 0 var(--black);
+        }
+        
+        .cta-button:active {
+            transform: translate(8px, 8px);
+            box-shadow: 0 0 0 var(--black);
+        }
+        
+        /* Features Section */
+        #features {
+            background-color: var(--off-white);
+            padding: 80px 20px;
+        }
+        
+        .section-title {
+            font-size: 48px;
+            color: var(--blue);
+            text-align: center;
+            text-shadow: 4px 4px 0 var(--yellow);
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--coral);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background-color: var(--white);
+            border: 5px solid var(--black);
+            box-shadow: 10px 10px 0 var(--black);
+            padding: 40px;
+        }
+        
+        .feature-badge {
+            display: inline-block;
+            border: 3px solid var(--black);
+            padding: 10px 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--white);
+            position: relative;
+            padding-left: 45px;
+        }
+        
+        .feature-badge::before {
+            content: "";
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--white);
+        }
+        
+        .badge-game {
+            background-color: var(--teal);
+        }
+        
+        .badge-game::before {
+            border-radius: 3px;
+        }
+        
+        .badge-train {
+            background-color: var(--teal);
+        }
+        
+        .badge-train::before {
+            border-radius: 50%;
+        }
+        
+        .feature-title {
+            font-size: 32px;
+            color: var(--coral);
+            margin-bottom: 20px;
+        }
+        
+        .feature-description {
+            font-size: 18px;
+            color: #2C3E50;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        /* Play Game Mockup - REBUILT FROM SCRATCH */
+        .mockup-game {
+            background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            height: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Falling Ball */
+        .falling-ball {
+            width: 60px;
+            height: 60px;
+            background-color: var(--yellow);
+            border: 4px solid var(--black);
+            box-shadow: 4px 4px 0 var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            z-index: 10;
+        }
+        
+        .falling-ball.flying {
+            animation: dropBall 2.5s linear forwards;
+        }
+        
+        @keyframes dropBall {
+            0% {
+                transform: translateX(-50%) translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                /* Drops from 20px to 140px (player position) = 120px down */
+                transform: translateX(-50%) translateY(120px) rotate(720deg);
+                opacity: 1;
+            }
+        }
+        
+        .falling-ball.hidden {
+            opacity: 0 !important;
+            visibility: hidden;
+        }
+        
+        .falling-ball.collide {
+            animation: none !important;
+            transform: translateX(-50%) translateY(120px) !important;
+            opacity: 1;
+            background: radial-gradient(circle, #FF6B35, #FF4500);
+            box-shadow: 0 0 30px #FF6B35, 0 0 60px var(--yellow);
+        }
+        
+        /* Player */
+        .player-mockup {
+            width: 80px;
+            height: 100px;
+            background-color: var(--blue);
+            border: 4px solid var(--black);
+            box-shadow: 4px 4px 0 var(--black);
+            position: absolute;
+            top: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: transform 0.3s ease;
+            z-index: 5;
+        }
+        
+        .player-mockup.dodge-right {
+            transform: translateX(calc(-50% + 150px));
+        }
+        
+        .player-mockup.crash {
+            animation: crash 1s ease-out;
+        }
+        
+        /* Explosion emoji on crash */
+        .player-mockup.crash::after {
+            content: '💥';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            animation: explosionPulse 1s ease-out;
+            z-index: 100;
+        }
+        
+        @keyframes explosionPulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 1;
+            }
+            80% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes crash {
+            0% { 
+                transform: translateX(-50%) scale(1);
+                opacity: 1;
+                background-color: var(--blue);
+            }
+            15% { 
+                transform: translateX(-50%) scale(1.4);
+                background-color: #FF6B35;
+                box-shadow: 0 0 40px #FF6B35, 0 0 80px var(--yellow), 8px 8px 0px var(--black);
+            }
+            30% { 
+                transform: translateX(-50%) scale(1.2);
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0.5);
+            }
+            100% { 
+                transform: translateX(-50%) scale(1);
+                opacity: 1;
+                background-color: var(--blue);
+            }
+        }
+        
+        /* Note Buttons - positioned at bottom */
+        .note-buttons-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-top: auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .note-btn {
+            background-color: var(--white);
+            border: 3px solid var(--black);
+            box-shadow: 3px 3px 0 var(--black);
+            padding: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+        
+        .note-btn:hover {
+            background-color: var(--yellow);
+            transform: translate(1px, 1px);
+        }
+        
+        .note-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 var(--black);
+        }
+        
+        .note-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .note-btn.clicked {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 var(--black);
+            background-color: var(--yellow);
+        }
+        
+        /* Feedback Message */
+        .feedback-message {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'Press Start 2P', cursive;
+            padding: 12px 24px;
+            border: 4px solid var(--black);
+            box-shadow: 6px 6px 0 var(--black);
+            z-index: 200;
+            animation: feedbackPop 0.6s ease-out;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        .feedback-message.show {
+            opacity: 1;
+        }
+        
+        .feedback-success {
+            background-color: #2EC4B6;
+            color: var(--white);
+        }
+        
+        .feedback-error {
+            background-color: var(--coral-dark);
+            color: var(--white);
+        }
+        
+        .feedback-timeout {
+            background-color: #FF6B35;
+            color: var(--white);
+        }
+        
+        @keyframes feedbackPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        /* Train Ear Mockup */
+        .mockup-train {
+            background-color: var(--off-white);
+            border-radius: 20px;
+            padding: 25px;
+        }
+        
+        .practice-header {
+            font-size: 18px;
+            color: var(--blue);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .note-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+        
+        .note-grid-btn {
+            padding: 15px 10px;
+            border: 3px solid var(--black);
+            box-shadow: 3px 3px 0 var(--black);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+        
+        .white-note {
+            background-color: var(--white);
+        }
+        
+        .white-note:hover {
+            background-color: var(--yellow);
+        }
+        
+        .black-note {
+            background-color: var(--black);
+            color: var(--white);
+        }
+        
+        .black-note:hover {
+            background-color: var(--teal);
+        }
+        
+        .note-grid-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Waitlist Section */
+        #waitlist {
+            padding: 8rem 20px;
+            background: var(--blue);
+            text-align: center;
+            background-image: linear-gradient(45deg, #004375 25%, transparent 25%, transparent 75%, #004375 75%, #004375), 
+                              linear-gradient(45deg, #004375 25%, transparent 25%, transparent 75%, #004375 75%, #004375);
+            background-position: 0 0, 20px 20px;
+            background-size: 40px 40px;
+        }
+        
+        .waitlist-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section-title-waitlist {
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            font-size: 3rem;
+            text-shadow: 6px 6px 0 var(--coral);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+        
+        .waitlist-subtitle {
+            background: var(--yellow);
+            color: var(--black);
+            padding: 0.5rem 1.5rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4rem;
+            display: inline-block;
+            border: 3px solid black;
+            transform: rotate(1deg);
+        }
+        
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3.5rem;
+            border: 5px solid var(--black);
+            box-shadow: 16px 16px 0 black;
+            text-align: left;
+            position: relative;
+        }
+        
+        .form-container::before {
+            content: 'EARLY ACCESS';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: black;
+            color: white;
+            padding: 5px 15px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            color: var(--black);
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"] {
+            width: 100%;
+            padding: 1.2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            border: 4px solid black;
+            background: var(--off-white);
+            box-shadow: 5px 5px 0 #ccc;
+            transition: all 0.2s;
+            outline: none;
+            font-weight: 500;
+        }
+        
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus {
+            background: var(--yellow);
+            box-shadow: 6px 6px 0 black;
+            transform: translate(-3px, -3px);
+            border-color: black;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+            background: rgba(0,0,0,0.05);
+            padding: 1rem;
+            border: 2px dashed black;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            appearance: none;
+            width: 28px;
+            min-width: 28px;
+            height: 28px;
+            border: 3px solid black;
+            background: white;
+            cursor: pointer;
+            display: grid;
+            place-content: center;
+        }
+        
+        .checkbox-group input[type="checkbox"]::before {
+            content: "";
+            width: 16px;
+            height: 16px;
+            background: var(--teal);
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+        }
+        
+        .checkbox-group input[type="checkbox"]:checked::before {
+            transform: scale(1);
+        }
+        
+        .checkbox-label {
+            font-size: 0.85rem;
+            text-transform: none;
+            margin: 0;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+        
+        .submit-button {
+            width: 100%;
+            font-size: 24px;
+            background-color: var(--coral);
+            color: var(--white);
+            border: 5px solid var(--black);
+            box-shadow: 10px 10px 0 var(--black);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.15s cubic-bezier(0, 0, 0.2, 1);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .submit-button::after {
+            content: "→";
+            margin-left: 10px;
+            font-size: 28px;
+            vertical-align: middle;
+        }
+        
+        .submit-button:hover {
+            background-color: var(--coral-dark);
+            transform: translate(-4px, -4px);
+            box-shadow: 14px 14px 0 var(--black);
+        }
+        
+        .submit-button:active {
+            transform: translate(8px, 8px);
+            box-shadow: 0 0 0 var(--black);
+        }
+        
+        .submit-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .submit-button:disabled:hover {
+            transform: none;
+            box-shadow: 10px 10px 0 var(--black);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--white);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+        
+        .submit-button.loading::after {
+            content: "";
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--white);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .success-message {
+            display: none;
+            background: var(--teal);
+            color: white;
+            padding: 1.5rem;
+            border: 4px solid black;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 1.5rem;
+            box-shadow: 6px 6px 0 black;
+            animation: slideUp 0.5s ease;
+            font-size: 1.2rem;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Noise Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-size: 16px;
+            margin-bottom: 10px;
+            position: relative;
+            padding-top: 20px;
+        }
+        
+        .footer-text::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--coral);
+        }
+        
+        .copyright {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 767px) {
+            /* Fixed Header Mobile */
+            .header-content {
+                padding: 15px 20px;
+            }
+            
+            .header-logo {
+                font-size: 14px;
+            }
+            
+            .header-cta {
+                font-size: 12px;
+                padding: 10px 20px;
+            }
+            
+            /* Hero Section Mobile */
+            body {
+                padding-top: 0;
+            }
+            
+            #hero {
+                min-height: 100vh;
+                padding: 40px 30px;
+            }
+            
+            .logo-badge {
+                font-size: 0.9rem;
+                padding: 0.8rem 1.5rem;
+            }
+            
+            #hero h1 {
+                font-size: 28px;
+                margin-bottom: 20px;
+            }
+            
+            /* Hide desktop subheadline on mobile */
+            .subheadline {
+                display: none;
+            }
+            
+            /* Make taglines look like subheadline on mobile */
+            .tagline {
+                font-size: 15px;
+                padding: 0.8rem 1.5rem;
+                background: var(--teal);
+                color: var(--black);
+                font-weight: 700;
+                border: 3px solid var(--black);
+                box-shadow: 6px 6px 0 var(--black);
+                transform: skew(-2deg);
+                margin-bottom: 2rem;
+            }
+            
+            .tagline {
+                font-size: 15px;
+                padding: 15px 20px;
+            }
+            
+            .cta-button {
+                width: 100%;
+                font-size: 18px;
+                padding: 18px 30px;
+            }
+            
+            .hero-content {
+                padding: 0 30px;
+                max-width: 100%;
+            }
+            
+            .note-circle {
+                font-size: 12px;
+            }
+            
+            .circle-1 {
+                width: 80px;
+                height: 80px;
+                top: 3%;
+                left: 2%;
+                font-size: 14px;
+            }
+            
+            .circle-2 {
+                width: 65px;
+                height: 65px;
+                bottom: 8%;
+                right: 2%;
+                font-size: 12px;
+            }
+            
+            .circle-3 {
+                width: 70px;
+                height: 70px;
+                bottom: 3%;
+                left: 2%;
+                font-size: 13px;
+            }
+            
+            .box-1 {
+                width: 55px;
+                height: 68px;
+                top: 3%;
+                right: 2%;
+            }
+            
+            .box-2 {
+                width: 52px;
+                height: 65px;
+                bottom: 3%;
+                left: 65%;
+                transform: translateX(-50%);
+            }
+            
+            /* Features Section Mobile */
+            .section-title {
+                font-size: 32px;
+                margin-bottom: 40px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+            
+            .feature-title {
+                font-size: 24px;
+            }
+            
+            .note-buttons-game {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .note-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            /* Waitlist Section Mobile */
+            .section-title-waitlist {
+                font-size: 1.8rem;
+            }
+            
+            .waitlist-subtitle {
+                font-size: 1.1rem;
+                transform: rotate(0deg);
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+                box-shadow: 8px 8px 0 black;
+            }
+            
+            .form-container::before {
+                font-size: 0.6rem;
+                padding: 3px 10px;
+            }
+            
+            .submit-button {
+                font-size: 1rem;
+                padding: 1.2rem;
+            }
+        }
+        
+        @media (min-width: 768px) and (max-width: 1023px) {
+            /* Tablet adjustments */
+            #hero h1 {
+                font-size: 48px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+        }
+        
+        /* Ensure minimum touch targets on mobile */
+        @media (max-width: 767px) {
+            button,
+            input[type="checkbox"],
+            .note-btn,
+            .note-grid-btn {
+                min-height: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <!-- Floating visual elements -->
+        <div class="floating-elements">
+            <!-- Circles with note names -->
+            <div class="note-circle circle-1" id="circle1">C4</div>
+            <div class="note-circle circle-2" id="circle2">E4</div>
+            <div class="note-circle circle-3" id="circle3">G4</div>
+            
+            <!-- Player boxes -->
+            <div class="player-box box-1"></div>
+            <div class="player-box box-2"></div>
+        </div>
+        
+        <!-- Hero content -->
+        <div class="hero-content">
+            <div class="logo-badge">♪ NOTE DODGE</div>
+            <h1>CATCH YOUR NOTES BEFORE YOU GET HIT!</h1>
+            <p class="subheadline">Guess them right, rack up points. It's chaotic and it works.</p>
+            
+            <!-- Rotating taglines -->
+            <div class="taglines-container">
+                <div class="tagline active">Guess them right, rack up points.</div>
+                <div class="tagline">Jam your guitar better at that party!</div>
+                <div class="tagline">You play, you learn and you wow!</div>
+                <div class="tagline">3 minutes and you learn what A major scale is!</div>
+            </div>
+            
+            <button class="cta-button" id="heroCtaBtn">Join Waitlist →</button>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features">
+        <h2 class="section-title">Two Ways to Learn</h2>
+        
+        <div class="features-grid">
+            <!-- Card 1: Play Game -->
+            <div class="feature-card">
+                <div class="feature-badge badge-game">PLAY GAME</div>
+                <h3 class="feature-title">Dodge notes, train your ear!</h3>
+                <p class="feature-description">A falling note plays. Seconds to identify it. Wrong? You take a hit! Time pressure = notes that STICK.</p>
+                
+                <!-- Visual mockup -->
+                <div class="mockup-game" id="gameContainer">
+                    <div class="falling-ball" id="fallingBall"></div>
+                    <div class="player-mockup" id="playerMockup"></div>
+                    <div class="note-buttons-game" id="noteButtonsGame">
+                        <button class="note-btn" data-note="C4" data-index="0">C4</button>
+                        <button class="note-btn" data-note="D4" data-index="1">D4</button>
+                        <button class="note-btn" data-note="E4" data-index="2">E4</button>
+                        <button class="note-btn" data-note="F4" data-index="3">F4</button>
+                    </div>
+                    <div class="feedback-message" id="feedbackMessage"></div>
+                </div>
+            </div>
+            
+            <!-- Card 2: Train Ear -->
+            <div class="feature-card">
+                <div class="feature-badge badge-train">TRAIN EAR</div>
+                <h3 class="feature-title">Click, hear, explore freely</h3>
+                <p class="feature-description">No pressure. No timers. Grid of notes + realistic piano/guitar sounds. Filter by scales or mess around.</p>
+                
+                <!-- Visual mockup -->
+                <div class="mockup-train">
+                    <div class="practice-header">PRACTICE MODE</div>
+                    <div class="note-grid">
+                        <button class="note-grid-btn white-note">C4</button>
+                        <button class="note-grid-btn black-note">C#4</button>
+                        <button class="note-grid-btn white-note">D4</button>
+                        <button class="note-grid-btn black-note">D#4</button>
+                        <button class="note-grid-btn white-note">E4</button>
+                        <button class="note-grid-btn white-note">F4</button>
+                        <button class="note-grid-btn black-note">F#4</button>
+                        <button class="note-grid-btn white-note">G4</button>
+                        <button class="note-grid-btn black-note">G#4</button>
+                        <button class="note-grid-btn white-note">A4</button>
+                        <button class="note-grid-btn black-note">A#4</button>
+                        <button class="note-grid-btn white-note">B4</button>
+                        <button class="note-grid-btn white-note">C5</button>
+                        <button class="note-grid-btn black-note">B#4</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Waitlist Section -->
+    <section id="waitlist">
+        <div class="waitlist-container">
+            <h2 class="section-title-waitlist">Get Early Access</h2>
+            <p class="waitlist-subtitle">Be the first to play when we launch!</p>
+            
+            <div class="form-container">
+                <form id="waitlistForm">
+                    <div class="form-group">
+                        <label for="name">YOUR NAME</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">YOUR EMAIL</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="consent" name="consent" required>
+                        <label for="consent" class="checkbox-label">By checking this box you agree to receive updates on the game's launch</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-button">Join the Waitlist</button>
+                </form>
+                
+                <div class="success-message" id="successMessage">
+                    Success! You're on the list. Check your email soon.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">Made for music learners everywhere</p>
+        <p class="copyright">© 2026 Note Dodge. All rights reserved.</p> 
+        <p><a href="privacy.html" style="color: var(--yellow); text-decoration: none;">Privacy Policy</a></p>
+    </footer>
+    
+    <script>
+        // Note pool for rotating notes
+        const notePool = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C#4', 'D#4', 'F#4', 'G#4', 'A#4', 'C3', 'E3', 'G3', 'A1', 'F#2', 'B5'];
+        
+        // Function to get random note
+        function getRandomNote() {
+            return notePool[Math.floor(Math.random() * notePool.length)];
+        }
+        
+        // Rotating note names in circles
+        function rotateNotes() {
+            const circle1 = document.getElementById('circle1');
+            const circle2 = document.getElementById('circle2');
+            const circle3 = document.getElementById('circle3');
+            
+            // Circle 1: every 2 seconds
+            setInterval(() => {
+                circle1.textContent = getRandomNote();
+            }, 2000);
+            
+            // Circle 2: every 3 seconds
+            setInterval(() => {
+                circle2.textContent = getRandomNote();
+            }, 3000);
+            
+            // Circle 3: every 2.5 seconds
+            setInterval(() => {
+                circle3.textContent = getRandomNote();
+            }, 2500);
+        }
+        
+        // Rotating taglines
+        function rotateTaglines() {
+            const taglines = document.querySelectorAll('.tagline');
+            let currentIndex = 0;
+            
+            setInterval(() => {
+                taglines[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % taglines.length;
+                taglines[currentIndex].classList.add('active');
+            }, 3000);
+        }
+        
+        // Smooth scroll to waitlist section
+        function setupSmoothScroll() {
+            const ctaBtn = document.getElementById('heroCtaBtn');
+            const waitlistSection = document.getElementById('waitlist');
+            
+            ctaBtn.addEventListener('click', () => {
+                waitlistSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        
+        // Form validation and submission
+        function setupFormHandling() {
+            const form = document.getElementById('waitlistForm');
+            const submitButton = document.querySelector('.submit-button');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Retry function with exponential backoff
+            async function submitWithRetry(data, maxRetries = 2) {
+                let lastError;
+                
+                for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                    try {
+                        const response = await fetch('https://script.google.com/macros/s/AKfycbwEG010cWU_9W_9L2Q-YoIN-CYEEglhlxVpJxqB0UCeDWY6TkpsTungkgJLAPrxG1hl/exec', {
+                            method: 'POST',
+                            body: new URLSearchParams(data)
+                        });
+                        
+                        if (response.ok) {
+                            const result = await response.json();
+                            console.log('✅ Submission successful:', result);
+                            return { success: true, data: result };
+                        }
+                        
+                        lastError = new Error(`HTTP ${response.status}`);
+                    } catch (error) {
+                        lastError = error;
+                        console.warn(`Attempt ${attempt + 1} failed:`, error.message);
+                    }
+                    
+                    // If not the last attempt, wait before retrying
+                    if (attempt < maxRetries) {
+                        const delay = attempt === 0 ? 1000 : 2000; // 1s then 2s
+                        console.log(`Retrying in ${delay}ms...`);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    }
+                }
+                
+                // All retries failed
+                console.error('❌ All retry attempts failed:', lastError);
+                return { success: false, error: lastError };
+            }
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Get form data
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const consent = document.getElementById('consent').checked;
+                
+                // Validate all fields
+                if (!name || !email || !consent) {
+                    return; // Browser will show validation messages
+                }
+                
+                // Show success immediately (optimistic UI - within 0.2 seconds)
+                successMessage.classList.add('show');
+                
+                // Reset form
+                form.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+                
+                // Submit to Google Sheets in background with retry logic
+                const formData = {
+                    'Name': name,
+                    'Email': email
+                };
+                
+                // Log to console
+                console.log('Waitlist Signup:', {name, email, consent});
+                
+                // Don't await - let it run in background
+                submitWithRetry(formData).then(result => {
+                    if (result.success) {
+                        console.log('📝 Data saved to Google Sheets');
+                    } else {
+                        console.error('⚠️ Failed to save to Google Sheets after all retries');
+                        // Silently fail - user already saw success message
+                    }
+                });
+            });
+        }
+        
+        // Train Ear note button click animation
+        function setupNoteButtonAnimations() {
+            const noteButtons = document.querySelectorAll('.note-grid-btn');
+            
+            noteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 100);
+                });
+            });
+        }
+        
+        // Automated Game Demo for Play Game Section
+        function setupPlayGameDemo() {
+            const ball = document.getElementById('fallingBall');
+            const player = document.getElementById('playerMockup');
+            const buttons = document.querySelectorAll('#noteButtonsGame .note-btn');
+            const feedback = document.getElementById('feedbackMessage');
+            
+            let roundCount = 0;
+            
+            function resetState() {
+                player.className = 'player-mockup';
+                ball.classList.remove('hidden', 'flying', 'collide');
+                feedback.className = 'feedback-message';
+                buttons.forEach(btn => btn.classList.remove('clicked'));
+            }
+            
+            function startRound() {
+                resetState();
+                roundCount++;
+                
+                const isTimeoutRound = roundCount % 2 === 1; // Odd rounds = timeout, even = success
+                
+                // Wait a bit, then drop ball
+                setTimeout(() => {
+                    ball.classList.add('flying');
+                }, 300);
+                
+                if (isTimeoutRound) {
+                    // Round 1, 3, 5... - Too Slow scenario with collision
+                    setTimeout(() => {
+                        // Ball reaches player position - trigger collision
+                        ball.classList.remove('flying');
+                        ball.classList.add('collide');
+                        
+                        // Trigger crash animation on player immediately
+                        player.classList.add('crash');
+                        
+                        // Show feedback message
+                        showFeedback('TOO SLOW!', 'timeout');
+                        
+                        // Hide ball after collision visual registers (300ms)
+                        setTimeout(() => {
+                            ball.classList.add('hidden');
+                        }, 300);
+                        
+                        // Clean up and start next round
+                        setTimeout(() => {
+                            player.classList.remove('crash');
+                            feedback.classList.remove('show');
+                            ball.classList.remove('collide');
+                            // Start next round
+                            setTimeout(() => startRound(), 1000);
+                        }, 1200);
+                    }, 2800);
+                } else {
+                    // Round 2, 4, 6... - Success scenario
+                    setTimeout(() => {
+                        const randomIndex = Math.floor(Math.random() * buttons.length);
+                        const clickedButton = buttons[randomIndex];
+                        clickedButton.classList.add('clicked');
+                        
+                        // Box moves right 0.5s after button press
+                        setTimeout(() => {
+                            player.classList.add('dodge-right');
+                            showFeedback('NICE!', 'success');
+                        }, 500);
+                        
+                    }, 1000);
+                    
+                    // Ball reaches the bottom
+                    setTimeout(() => {
+                        ball.classList.add('hidden');
+                        
+                        setTimeout(() => {
+                            buttons.forEach(btn => btn.classList.remove('clicked'));
+                            player.classList.remove('dodge-right');
+                            feedback.classList.remove('show');
+                            // Start next round
+                            setTimeout(() => startRound(), 1000);
+                        }, 1000);
+                    }, 3300);
+                }
+            }
+            
+            function showFeedback(message, type) {
+                feedback.textContent = message;
+                feedback.className = `feedback-message feedback-${type} show`;
+            }
+            
+            // Start first round after initial delay
+            setTimeout(() => {
+                startRound();
+            }, 800);
+        }
+        
+        // Initialize all functionality when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            rotateNotes();
+            rotateTaglines();
+            setupSmoothScroll();
+            setupFormHandling();
+            setupNoteButtonAnimations();
+            setupPlayGameDemo();
+        });
+    </script>
+</body>
+</html>
